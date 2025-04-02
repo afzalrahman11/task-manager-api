@@ -1,0 +1,23 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  username: postgres
+  password: postgres123
+  host: localhost
+  pool: 5
+  port: 5432
+
+
+development:
+  <<: *default
+  database: task_manager_api_development
+
+test:
+  <<: *default
+  database: task_manager_api_test
+
+production:
+  <<: *default
+  database: task_manager_api_production
+  username: task_manager_api
+  password: <%= ENV["TASK_MANAGER_API_DATABASE_PASSWORD"] %>
